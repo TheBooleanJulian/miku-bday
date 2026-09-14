@@ -1765,59 +1765,15 @@
             particlesContainer.appendChild(p);
         }
 
-        // ===== COUNTDOWN TIMER =====
-        const COUNTDOWN_TARGET = new Date('2026-08-30T15:00:00+08:00');
-        const SYNC_START = new Date('2026-08-14T00:00:00+08:00');
-
-        const syncValueEl = document.getElementById('syncValue');
-        const syncBarEls = document.querySelectorAll('#syncBar > div');
+        // ===== SIMULATION ACCESS BUTTON =====
+        // Declared before the countdown timer below, since updateCountdown() can call
+        // refreshSimulationButton() on its very first run (e.g. once the event has passed).
+        const simulationBtn = document.getElementById('simulationBtn');
+        const simulationSub = document.getElementById('simulationSub');
+        const simulationUnlocked = true; // keep timer running, but grant access now
 
         let countdownComplete = false;
         let debugUnlocked = false;
-
-        function updateSync(now) {
-            let pct = ((now - SYNC_START) / (COUNTDOWN_TARGET - SYNC_START)) * 100;
-            pct = Math.max(0, Math.min(100, pct));
-            const rounded = Math.round(pct);
-            syncValueEl.textContent = rounded + '%';
-            const activeCount = Math.round((rounded / 100) * syncBarEls.length);
-            syncBarEls.forEach((el, i) => el.classList.toggle('active', i < activeCount));
-        }
-
-        function updateCountdown() {
-            const now = new Date();
-            const diff = COUNTDOWN_TARGET - now;
-
-            if (diff > 0) {
-                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-                document.getElementById('days').textContent = String(days).padStart(2, '0');
-                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
-                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
-                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
-            } else {
-                document.getElementById('days').textContent = '00';
-                document.getElementById('hours').textContent = '00';
-                document.getElementById('minutes').textContent = '00';
-                document.getElementById('seconds').textContent = '00';
-                if (!countdownComplete) {
-                    countdownComplete = true;
-                    refreshSimulationButton();
-                }
-            }
-
-            updateSync(now);
-        }
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
-
-        // ===== SIMULATION ACCESS BUTTON =====
-        const simulationBtn = document.getElementById('simulationBtn');
-        const simulationSub = document.getElementById('simulationSub');
-        const simulationUnlocked = true; // keep countdown running, but grant access now
 
         function refreshSimulationButton() {
             const enabled = countdownComplete || debugUnlocked || simulationUnlocked;
@@ -1842,6 +1798,49 @@
             }
             window.location.href = 'schedule.html?unlocked=true';
         });
+
+        // ===== COUNTDOWN / COUNT-UP TIMER =====
+        // Counts down to COUNTDOWN_TARGET while it's in the future; once it passes,
+        // automatically flips to counting up elapsed time since that date. To reuse
+        // this page for MIKU-20 in 2027, just update COUNTDOWN_TARGET (and SYNC_START).
+        const COUNTDOWN_TARGET = new Date('2026-08-30T15:00:00+08:00');
+        const SYNC_START = new Date('2026-08-14T00:00:00+08:00');
+
+        const syncValueEl = document.getElementById('syncValue');
+        const syncBarEls = document.querySelectorAll('#syncBar > div');
+
+        function updateSync(now) {
+            let pct = ((now - SYNC_START) / (COUNTDOWN_TARGET - SYNC_START)) * 100;
+            pct = Math.max(0, Math.min(100, pct));
+            const rounded = Math.round(pct);
+            syncValueEl.textContent = rounded + '%';
+            const activeCount = Math.round((rounded / 100) * syncBarEls.length);
+            syncBarEls.forEach((el, i) => el.classList.toggle('active', i < activeCount));
+        }
+
+        function updateCountdown() {
+            const now = new Date();
+            const diff = Math.abs(COUNTDOWN_TARGET - now);
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+
+            if (now >= COUNTDOWN_TARGET && !countdownComplete) {
+                countdownComplete = true;
+                refreshSimulationButton();
+            }
+
+            updateSync(now);
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
 
         // ===== FREQUENCY CANVAS =====
         const freqCanvas = document.getElementById('freqCanvas');
