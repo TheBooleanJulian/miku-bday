@@ -38,8 +38,8 @@ Commit and push. That's the only push needed — after this:
 
 ## Notes
 
-- `SHARED_SECRET` in `Code.gs` must match `ADMIN_KEY` in `admin.html` — they're already set to the same generated value. If you regenerate one, update the other.
-- `doGet` (reading leaderboard + games) is intentionally public/unauthenticated — that's what lets `schedule.html` show live data to guests without any login. `doPost` (adding/deleting games) requires `SHARED_SECRET`, which only `admin.html`'s source carries.
+- `SHARED_SECRET` in `Code.gs` must match `ADMIN_KEY` in `admin.html`. Both ship as `REPLACE_WITH_YOUR_SHARED_SECRET`: generate a long random value, paste it into both before deploying, and never commit the real value.
+- `doGet` (reading leaderboard + games) is intentionally public/unauthenticated — that's what lets `schedule.html` show live data to guests without any login. `doPost` (adding/deleting games) requires `SHARED_SECRET`, which only `admin.html`'s source carries. Note that `admin.html` is a public static page, so anyone who opens its source can read the key; treat it as a light deterrent, not real authentication.
 - If you ever edit `Code.gs` again, you need to **Deploy → Manage deployments → edit (pencil) → New version → Deploy** for changes to take effect — saving alone doesn't republish a live deployment.
 - Open the sheet directly any time to bulk-edit attendance/scores or eyeball the numbers — that's the normal workflow now, not a fallback.
 - The sheet currently has a leftover **"Sheet1"** tab from its original setup (unused now that the script reads named `Leaderboard`/`Games` tabs) — safe to delete or rename, it's not read by anything.
