@@ -1,3 +1,5 @@
+<p align="center"><img src=".github/assets/hero.png" alt="MIKU.39 Birthday: A sci-fi futuristic countdown landing page for Hatsune Miku's 19th birthday celebration, with an auto-unlocking schedule and leaderboard management system" width="100%"></p>
+
 <div align="center">
 
 # MIKU.39 — Birthday Countdown & Event Page
@@ -86,12 +88,14 @@ miku-bday/
 - **2026-08-27** — Iterated on the scrolling grid-texture background layer
 - **2026-08-26** — Initial commit: Miku birthday countdown & event site, later rebuilt as a synthesizer control-room interface
 
+<!-- tbj:license:start · managed by tbj-brand — edits inside are overwritten -->
 ## License
 
 This project is dual licensed.
 
-- Community Edition — [GNU Affero General Public License v3 (AGPLv3)](LICENSE). Free to use, modify, and self-host. If you distribute a modified version or run it as a network service, you must make the corresponding source available.
-- Commercial License — for organisations that want to embed, modify, or distribute this software without AGPLv3's obligations. See [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md).
+- **Community Edition** — [GNU Affero General Public License v3 (AGPLv3)](LICENSE). Free to use, modify, and self-host. If you distribute a modified version or run it as a network service, you must make the corresponding source available.
+- **Commercial License** — for organisations that want to embed, modify, or distribute this software without AGPLv3's obligations. See [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md).
+<!-- tbj:license:end -->
 
 ---
 
