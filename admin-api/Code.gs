@@ -18,7 +18,7 @@
 
 // Must match ADMIN_KEY in admin.html. Anyone with this string can write to
 // the sheet, so keep it out of schedule.html (which only ever needs GET).
-const SHARED_SECRET = '142c5803f23d7469e0414f4e4b3b3f770c6891690414c18b';
+const SHARED_SECRET = 'REPLACE_WITH_YOUR_SHARED_SECRET';
 
 const LEADERBOARD_SHEET_NAME = 'Leaderboard';
 const LEADERBOARD_HEADERS = ['name', 'attendance', 'game 1', 'game 2'];
