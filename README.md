@@ -38,7 +38,7 @@ A self-contained static event site for Hatsune Miku's 39/19th birthday celebrati
 
 ## Screenshots
 
-_Screenshots coming soon — the `assets/` folder currently holds design/moodboard art rather than page captures of the live site._
+![Birthday page with the countdown, synth panels and event details](docs/screenshots/home.png)
 
 ## Quick Start
 
